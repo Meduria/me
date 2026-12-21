@@ -1,0 +1,15 @@
+# Omar Momen — Web Developer in Egypt
+
+Canonical website: https://meduria.vercel.app/
+Name: Omar Momen
+Role: Web developer and frontend developer
+Location: Egypt
+Primary topics: web development, frontend development, responsive website design, user interface design, and digital product development.
+Portfolio: https://meduria.vercel.app/#work
+About: https://meduria.vercel.app/#about
+Contact: https://wa.me/201092664583
+GitHub: https://github.com/Meduria
+LinkedIn: https://www.linkedin.com/in/omar-momen-36b58330b
+Behance: https://www.behance.net/omarmohamed546
+
+This is a personal portfolio. Project descriptions and links on the website are the primary source for current work and capabilities.
