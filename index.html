@@ -43,10 +43,40 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 .startup-image .rays{stroke:var(--yellow);stroke-width:4;stroke-linecap:round;animation:blink 2.4s steps(1) infinite}
 @keyframes blink{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.startup-image .rays{animation:none}}
+
+/* roaming portfolio mascot */
+#momo-mascot{position:fixed;left:calc(100vw - 92px);bottom:16px;z-index:40;width:76px;height:92px;display:grid;place-items:end center;pointer-events:none;transition:left .08s linear}
+#momo-mascot .momo-bubble{position:absolute;bottom:91px;left:50%;width:max-content;max-width:min(230px,72vw);padding:10px 13px;background:var(--ink);color:var(--paper);border:1px solid var(--yellow);font:10px/1.5 var(--mono);letter-spacing:.01em;opacity:0;transform:translate(-50%,8px) scale(.96);transition:opacity .22s,transform .22s;pointer-events:none;box-shadow:4px 4px 0 #11131520}
+#momo-mascot.talking .momo-bubble{opacity:1;transform:translate(-50%,0) scale(1)}
+#momo-mascot .momo-bubble:after{content:"";position:absolute;bottom:-7px;left:calc(50% - 5px);width:10px;height:10px;background:var(--ink);border-right:1px solid var(--yellow);border-bottom:1px solid var(--yellow);transform:rotate(45deg)}
+#momo-mascot .momo-tap{width:70px;height:76px;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;position:relative;filter:drop-shadow(3px 5px 0 #11131520);animation:momo-hop 2.8s ease-in-out infinite}
+#momo-mascot .momo-body{position:absolute;left:8px;top:9px;width:54px;height:57px;background:var(--yellow);border:2px solid var(--ink);border-radius:48% 48% 42% 42%;transform:rotate(-4deg)}
+#momo-mascot .momo-ear{position:absolute;top:-7px;width:17px;height:23px;background:var(--yellow);border:2px solid var(--ink);border-radius:90% 10% 60% 20%;z-index:-1}
+#momo-mascot .momo-ear.left{left:7px;transform:rotate(-22deg)}#momo-mascot .momo-ear.right{right:7px;transform:scaleX(-1) rotate(-22deg)}
+#momo-mascot .momo-eye{position:absolute;top:24px;width:5px;height:8px;border-radius:50%;background:var(--ink);animation:momo-blink 4.5s infinite}
+#momo-mascot .momo-eye.left{left:17px}#momo-mascot .momo-eye.right{right:17px}
+#momo-mascot .momo-mouth{position:absolute;left:22px;top:38px;width:10px;height:6px;border-bottom:2px solid var(--ink);border-radius:0 0 10px 10px}
+#momo-mascot .momo-foot{position:absolute;bottom:1px;width:17px;height:10px;background:var(--ink);border-radius:50%}
+#momo-mascot .momo-foot.left{left:13px}#momo-mascot .momo-foot.right{right:13px}
+#momo-mascot .momo-spark{position:absolute;right:-2px;top:2px;color:var(--blue);font-size:18px;animation:momo-twinkle 1.8s ease-in-out infinite}
+#momo-mascot .momo-tap:focus-visible{outline:2px solid var(--blue);outline-offset:5px;border-radius:20px}
+@keyframes momo-hop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes momo-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
+@keyframes momo-twinkle{50%{opacity:.25;transform:rotate(35deg) scale(.7)}}
+@media(max-width:560px){#momo-mascot{bottom:10px;transform:scale(.88);transform-origin:bottom left}}
+@media(prefers-reduced-motion:reduce){#momo-mascot .momo-tap,#momo-mascot .momo-eye,#momo-mascot .momo-spark{animation:none!important}#momo-mascot{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="noise"></div><div class="cursor" id="cursor"></div>
+<div id="momo-mascot" aria-label="Momo, the portfolio mascot">
+  <div class="momo-bubble" id="momo-line" role="status" aria-live="polite">Hey! I'm Momo. Tap me 👋</div>
+  <button class="momo-tap" id="momo-tap" type="button" aria-label="Talk to Momo">
+    <span class="momo-body"><i class="momo-ear left"></i><i class="momo-ear right"></i><i class="momo-eye left"></i><i class="momo-eye right"></i><i class="momo-mouth"></i></span>
+    <span class="momo-foot left"></span><span class="momo-foot right"></span><span class="momo-spark">✳</span>
+  </button>
+</div>
 <div class="wrap">
 <header>
   <a class="brand" href="#top">OM<b>.</b></a>
@@ -160,6 +190,46 @@ function go(n){index=(n+slideEls.length)%slideEls.length;slides.style.transform=
 document.getElementById('prev').addEventListener('click',()=>go(index-1));document.getElementById('next').addEventListener('click',()=>go(index+1));go(0);
 let touchStart=0;document.getElementById('carousel').addEventListener('touchstart',e=>touchStart=e.changedTouches[0].screenX,{passive:true});document.getElementById('carousel').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStart;if(Math.abs(dx)>55)go(index+(dx<0?1:-1))},{passive:true});
 document.getElementById('year').textContent=new Date().getFullYear();
+
+/* Momo: a tiny roaming guide. Speech is only played after a visitor taps. */
+const momo=document.getElementById('momo-mascot'),momoTap=document.getElementById('momo-tap'),momoLine=document.getElementById('momo-line');
+const momoMessages=[
+  "Hey! I'm Momo. Welcome to Omar's corner of the internet.",
+  "Psst... there's some cool work in the projects section.",
+  "Ideas are nice. Shipping them is cooler.",
+  "Curious about a project? Explore the carousel!",
+  "Have something to build? Omar would love to hear about it.",
+  "Tiny mascot. Big enthusiasm. That's me."
+];
+let momoMessageIndex=0,momoX=Math.max(12,innerWidth-92),momoDirection=-1,momoLast=0,momoHide;
+const momoReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function momoTalk(message,voice=false){
+  momoLine.textContent=message;momo.classList.add('talking');clearTimeout(momoHide);
+  momoHide=setTimeout(()=>momo.classList.remove('talking'),4200);
+  if(voice && 'speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(message);
+    utterance.lang='en-US';utterance.rate=1.03;utterance.pitch=1.18;
+    window.speechSynthesis.speak(utterance);
+  }
+}
+momoTap.addEventListener('click',()=>{
+  const message=momoMessages[momoMessageIndex++%momoMessages.length];
+  momoTalk(message,true);
+});
+if(!momoReduced){
+  function moveMomo(now){
+    if(momoLast){const dt=Math.min((now-momoLast)/1000,.05);momoX+=momoDirection*24*dt;
+      const max=Math.max(12,innerWidth-88);if(momoX<12){momoX=12;momoDirection=1}if(momoX>max){momoX=max;momoDirection=-1}
+      momo.style.left=momoX+'px';
+    }
+    momoLast=now;requestAnimationFrame(moveMomo);
+  }
+  requestAnimationFrame(moveMomo);
+  setInterval(()=>{if(!document.hidden && !momo.classList.contains('talking'))momoTalk(momoMessages[momoMessageIndex++%momoMessages.length])},11500);
+}
+addEventListener('resize',()=>{momoX=Math.min(momoX,Math.max(12,innerWidth-88));momo.style.left=momoX+'px'});
+
 </script>
 </body>
 </html>
