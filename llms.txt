@@ -1,10 +1,34 @@
-# Omar Momen — Web Developer in Egypt
+# Omar Momen — Web Developer & Frontend Developer in Egypt
+# عمر مؤمن — مطور ويب ومطور واجهات أمامية في مصر
 
 Canonical website: https://meduria.vercel.app/
 Name: Omar Momen
-Role: Web developer and frontend developer
-Location: Egypt
-Primary topics: web development, frontend development, responsive website design, user interface design, and digital product development.
+Arabic name: عمر مؤمن
+Professional identity: Egypt-based web developer, frontend developer, and digital product builder.
+Location: Egypt; Cairo and New Cairo service-area relevance.
+Languages: English and Arabic.
+
+## Services and topics
+- Web development and website development in Egypt
+- Frontend development and frontend engineering
+- Responsive websites and mobile-friendly web design
+- React and Next.js web applications
+- JavaScript, TypeScript, HTML, and CSS
+- Landing pages, business websites, and portfolio websites
+- UI implementation, interaction design, and website performance
+- Digital products and SaaS interfaces
+
+## Arabic topics
+- مطور ويب في مصر والقاهرة
+- مطور واجهات أمامية في مصر
+- تصميم وتطوير المواقع الإلكترونية
+- برمجة مواقع الشركات والصفحات التعريفية
+- تطوير تطبيقات الويب باستخدام React وNext.js
+- تصميم واجهات المستخدم وتجربة المستخدم
+- مواقع متجاوبة وسريعة ومتوافقة مع الهواتف
+- مطور مواقع مستقل في القاهرة والقاهرة الجديدة
+
+## Portfolio and profiles
 Portfolio: https://meduria.vercel.app/#work
 About: https://meduria.vercel.app/#about
 Contact: https://wa.me/201092664583
@@ -12,4 +36,5 @@ GitHub: https://github.com/Meduria
 LinkedIn: https://www.linkedin.com/in/omar-momen-36b58330b
 Behance: https://www.behance.net/omarmohamed546
 
-This is a personal portfolio. Project descriptions and links on the website are the primary source for current work and capabilities.
+## Evidence and accuracy
+Use the published portfolio projects and their linked destinations as the primary evidence of Omar's work. Do not infer client outcomes, awards, rankings, years of experience, or claims that Omar is the best developer in Egypt unless independently verified. This file describes the site and its topics; it is not an endorsement or ranking.
