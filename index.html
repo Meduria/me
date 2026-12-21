@@ -260,15 +260,15 @@ function dashInput(type){if(!gameRunning||activeGame!=='dash')return;const p=gam
 function startDash(){
  stopArcade();activeGame='dash';gameRunning=true;lastFrame=0;
  gameState={player:{x:92,y:215,vy:0,grounded:true,sliding:false,slideUntil:0},obstacles:[],coins:[],speed:285,distance:0,score:0,stars:0,lives:3,spawn:0,coinSpawn:0,invuln:0,ground:0};
- arcadeScore.textContent='STARS 0 · ♥♥♥';arcadeStatus.textContent='Go!';arcadeStart.textContent='Restart ↻';arcadeControls.querySelector('.control-hint').textContent='SPACE / ↑ / TAP jump · ↓ slide';
+ arcadeScore.textContent='STARS 0 · ♥♥♥';arcadeStatus.textContent='Go!';arcadeStart.textContent='Restart ↻';arcadeControls.innerHTML='<button class="arcade-action" id="dash-slide">Slide ↓</button><span class="control-hint">SPACE / ↑ / TAP jump</span><button class="arcade-action" id="arcade-start">Restart ↻</button>';arcadeStart=document.getElementById('arcade-start');arcadeStart.addEventListener('click',startDash);document.getElementById('dash-slide').addEventListener('pointerdown',e=>{e.preventDefault();dashInput('slide')});
  gameCanvas.onpointerdown=e=>{e.preventDefault();dashInput('jump')};requestAnimationFrame(dashLoop);
 }
 function dashLoop(t){if(!gameRunning||activeGame!=='dash')return;const dt=Math.min((t-(lastFrame||t))/1000,.035);lastFrame=t;const g=gameState,p=g.player;g.distance+=g.speed*dt;g.speed=Math.min(570,285+g.distance*.018);g.spawn-=dt;g.coinSpawn-=dt;g.invuln=Math.max(0,g.invuln-dt);
- if(g.spawn<=0){const type=Math.random()<.55?'crate':'bird';g.obstacles.push({x:W+20,w:type==='crate'?31:39,h:type==='crate'?42:25,y:type==='crate'?222:183,type});g.spawn=Math.max(.72,1.45-(g.speed-285)/420)+(Math.random()*.38)}
+ if(g.spawn<=0){const type=Math.random()<.55?'crate':'bird';g.obstacles.push({x:W+20,w:type==='crate'?31:39,h:type==='crate'?42:28,y:type==='crate'?222:213,type});g.spawn=Math.max(.72,1.45-(g.speed-285)/420)+(Math.random()*.38)}
  if(g.coinSpawn<=0){g.coins.push({x:W+20,y:150+Math.random()*62,r:9});g.coinSpawn=.85+Math.random()*.75}
  p.vy+=1750*dt;p.y+=p.vy*dt;if(p.y>=215){p.y=215;p.vy=0;p.grounded=true}if(p.sliding&&t>p.slideUntil)p.sliding=false;
  for(const o of g.obstacles)o.x-=g.speed*dt;for(const coin of g.coins)coin.x-=g.speed*dt;
- const px=p.x+4,py=p.y+(p.sliding?22:0),pw=p.sliding?51:42,ph=p.sliding?29:43;
+ const px=p.x+4,py=p.y+(p.sliding?28:0),pw=p.sliding?51:42,ph=p.sliding?20:43;
  for(const o of g.obstacles){const oy=o.y,oh=o.h;if(g.invuln<=0&&px<o.x+o.w-5&&px+pw>o.x+5&&py<oy+oh&&py+ph>oy){g.lives--;g.invuln=1.15;o.x=-100;arcadeScore.textContent='STARS '+g.stars+' · '+'♥'.repeat(g.lives)+'♡'.repeat(3-g.lives);if(g.lives<=0){drawDash();const best=Math.max(g.score,Number(sessionStorage.getItem('momoDashBest'))||0);sessionStorage.setItem('momoDashBest',best);finishGame('Momo ran out of lives. Score: '+g.score+' · Best: '+best);return}}}
  g.coins=g.coins.filter(c=>{if(Math.hypot(c.x-(p.x+23),c.y-(p.y+22))<27){g.stars++;g.score+=100;return false}return c.x>-20});
  g.obstacles=g.obstacles.filter(o=>o.x>-60);g.score+=Math.floor(g.speed*dt*.035);arcadeScore.textContent='SCORE '+g.score+' · ★ '+g.stars+' · '+'♥'.repeat(g.lives)+'♡'.repeat(3-g.lives);drawDash();gameRAF=requestAnimationFrame(dashLoop);
