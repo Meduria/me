@@ -66,6 +66,30 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 @media(max-width:560px){#momo-mascot{bottom:10px;transform:scale(.88);transform-origin:bottom left}}
 @media(prefers-reduced-motion:reduce){#momo-mascot .momo-tap,#momo-mascot .momo-eye,#momo-mascot .momo-spark{animation:none!important}#momo-mascot{transition:none!important}}
 
+
+/* Momo's mini arcade */
+#momo-arcade-toggle{position:fixed;right:18px;bottom:112px;z-index:41;border:1px solid var(--ink);background:var(--yellow);color:var(--ink);padding:9px 12px;border-radius:99px;font:10px var(--mono);text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 #11131525;transition:transform .2s}
+#momo-arcade-toggle:hover{transform:translateY(-3px)}
+#momo-arcade{position:fixed;right:18px;bottom:158px;z-index:42;width:min(310px,calc(100vw - 28px));padding:16px;background:var(--paper);border:1px solid var(--ink);box-shadow:7px 7px 0 #11131525;display:none}
+#momo-arcade.open{display:block;animation:arcade-in .2s ease-out}
+#momo-arcade h4{font-size:19px;letter-spacing:-.06em;margin:0 0 4px}
+#momo-arcade .arcade-sub{font:9px var(--mono);color:var(--muted);margin-bottom:13px}
+#momo-arcade .arcade-tabs{display:flex;gap:6px;margin-bottom:12px}
+#momo-arcade button{cursor:pointer;font:9px var(--mono)}
+#momo-arcade .arcade-tabs button,#momo-arcade .arcade-action{border:1px solid var(--ink);padding:8px 10px;background:transparent;border-radius:99px}
+#momo-arcade .arcade-tabs button.active,#momo-arcade .arcade-action{background:var(--ink);color:white}
+#momo-arcade .arcade-stage{height:145px;background:#e5e9e8;border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+#momo-arcade .arcade-star{position:absolute;border:0;background:transparent;font-size:29px;padding:0;line-height:1;touch-action:manipulation}
+#momo-arcade .arcade-score{display:flex;justify-content:space-between;font:10px var(--mono);margin:10px 0}
+#momo-arcade .arcade-note{font-size:11px;color:var(--muted);line-height:1.5}
+#momo-arcade .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;padding:12px}
+#momo-arcade .memory-card{height:49px;border:1px solid var(--ink);background:var(--yellow);font-size:20px;border-radius:5px}
+#momo-arcade .memory-card.flipped,#momo-arcade .memory-card.matched{background:white}
+#momo-arcade .arcade-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#momo-arcade .arcade-close{border:0;background:transparent;font-size:18px}
+@keyframes arcade-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:560px){#momo-arcade-toggle{right:12px;bottom:105px}#momo-arcade{right:12px;bottom:148px}}
+
 </style>
 </head>
 <body>
@@ -77,6 +101,14 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
     <span class="momo-foot left"></span><span class="momo-foot right"></span><span class="momo-spark">✳</span>
   </button>
 </div>
+<button id="momo-arcade-toggle" type="button" aria-expanded="false">✦ Play with Momo</button>
+<section id="momo-arcade" aria-label="Momo mini games">
+  <div class="arcade-head"><div><h4>Momo's mini arcade</h4><div class="arcade-sub">A tiny break. A little fun.</div></div><button class="arcade-close" id="arcade-close" aria-label="Close games">×</button></div>
+  <div class="arcade-tabs"><button class="active" data-game="catch">Catch stars</button><button data-game="memory">Memory match</button></div>
+  <div class="arcade-stage" id="arcade-stage"><span class="arcade-note">Catch as many stars as you can in 15 seconds.</span></div>
+  <div class="arcade-score"><span id="arcade-status">Ready when you are.</span><span id="arcade-score">SCORE 0</span></div>
+  <button class="arcade-action" id="arcade-start">Start game ↗</button>
+</section>
 <div class="wrap">
 <header>
   <a class="brand" href="#top">OM<b>.</b></a>
@@ -191,6 +223,22 @@ document.getElementById('prev').addEventListener('click',()=>go(index-1));docume
 let touchStart=0;document.getElementById('carousel').addEventListener('touchstart',e=>touchStart=e.changedTouches[0].screenX,{passive:true});document.getElementById('carousel').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStart;if(Math.abs(dx)>55)go(index+(dx<0?1:-1))},{passive:true});
 document.getElementById('year').textContent=new Date().getFullYear();
 
+/* Mini games */
+const arcade=document.getElementById('momo-arcade'),arcadeToggle=document.getElementById('momo-arcade-toggle');
+const arcadeStage=document.getElementById('arcade-stage'),arcadeStatus=document.getElementById('arcade-status'),arcadeScore=document.getElementById('arcade-score');
+const arcadeStart=document.getElementById('arcade-start');
+let activeGame='catch',gameTimer=null,gamePoints=0,gameRunning=false,memoryDeck=[],memoryOpen=[],memoryPairs=0;
+arcadeToggle.addEventListener('click',()=>{const open=!arcade.classList.contains('open');arcade.classList.toggle('open',open);arcadeToggle.setAttribute('aria-expanded',String(open));if(open)momoTalk("Fancy a quick game? Pick one and let's play!")});
+document.getElementById('arcade-close').addEventListener('click',()=>{arcade.classList.remove('open');arcadeToggle.setAttribute('aria-expanded','false');stopGame()});
+document.querySelectorAll('#momo-arcade [data-game]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('#momo-arcade [data-game]').forEach(b=>b.classList.toggle('active',b===button));activeGame=button.dataset.game;renderGame()}));
+function stopGame(){clearInterval(gameTimer);gameRunning=false;gameTimer=null}
+function renderGame(){stopGame();gamePoints=0;arcadeScore.textContent='SCORE 0';arcadeStart.textContent='Start game ↗';arcadeStatus.textContent=activeGame==='catch'?'15 seconds. Quick fingers!':'Find all four matching pairs.';arcadeStage.innerHTML=activeGame==='catch'?'<span class="arcade-note">Catch as many stars as you can in 15 seconds.</span>':'<span class="arcade-note">Flip cards and find the matching pairs.</span>'}
+function moveStar(){const star=arcadeStage.querySelector('.arcade-star');if(!star)return;star.style.left=Math.random()*Math.max(0,arcadeStage.clientWidth-38)+'px';star.style.top=Math.random()*Math.max(0,arcadeStage.clientHeight-38)+'px'}
+function startCatch(){stopGame();gamePoints=0;let seconds=15;gameRunning=true;arcadeStage.innerHTML='<button class="arcade-star" aria-label="Catch star">✦</button>';const star=arcadeStage.querySelector('.arcade-star');star.addEventListener('click',()=>{if(!gameRunning)return;gamePoints++;arcadeScore.textContent='SCORE '+gamePoints;moveStar()});moveStar();arcadeStatus.textContent='TIME 15s';arcadeStart.textContent='Restart ↻';gameTimer=setInterval(()=>{seconds--;arcadeStatus.textContent='TIME '+seconds+'s';if(seconds<=0){stopGame();arcadeStatus.textContent='Nice! You caught '+gamePoints+' stars.';arcadeStart.textContent='Play again ↗';momoTalk('You caught '+gamePoints+' stars. Not bad!')}},1000)}
+function startMemory(){stopGame();memoryPairs=0;memoryOpen=[];memoryDeck=['🍋','🚀','🎧','🌙','🍋','🚀','🎧','🌙'].sort(()=>Math.random()-.5);arcadeStage.innerHTML='<div class="memory-grid">'+memoryDeck.map((_,i)=>'<button class="memory-card" data-card="'+i+'" aria-label="Hidden card">?</button>').join('')+'</div>';arcadeScore.textContent='PAIRS 0 / 4';arcadeStatus.textContent='Find the matching pairs.';arcadeStart.textContent='Restart ↻';gameRunning=true;arcadeStage.querySelectorAll('.memory-card').forEach(card=>card.addEventListener('click',()=>{const i=Number(card.dataset.card);if(!gameRunning||card.classList.contains('flipped')||card.classList.contains('matched')||memoryOpen.length===2)return;card.textContent=memoryDeck[i];card.classList.add('flipped');memoryOpen.push(card);if(memoryOpen.length===2){const [a,b]=memoryOpen;if(memoryDeck[Number(a.dataset.card)]===memoryDeck[Number(b.dataset.card)]){a.classList.add('matched');b.classList.add('matched');a.classList.remove('flipped');b.classList.remove('flipped');memoryPairs++;arcadeScore.textContent='PAIRS '+memoryPairs+' / 4';memoryOpen=[];if(memoryPairs===4){gameRunning=false;arcadeStatus.textContent='Perfect match. You did it!';momoTalk('A perfect match! You have a sharp memory.')}}else{setTimeout(()=>{a.textContent='?';b.textContent='?';a.classList.remove('flipped');b.classList.remove('flipped');memoryOpen=[]},700)}}}))}
+arcadeStart.addEventListener('click',()=>activeGame==='catch'?startCatch():startMemory());renderGame();
+
+
 /* Momo: a tiny roaming guide. Speech is only played after a visitor taps. */
 const momo=document.getElementById('momo-mascot'),momoTap=document.getElementById('momo-tap'),momoLine=document.getElementById('momo-line');
 const momoMessages=[
@@ -209,7 +257,13 @@ function momoTalk(message,voice=false){
   if(voice && 'speechSynthesis' in window){
     window.speechSynthesis.cancel();
     const utterance=new SpeechSynthesisUtterance(message);
-    utterance.lang='en-US';utterance.rate=1.03;utterance.pitch=1.18;
+    const voices=window.speechSynthesis.getVoices();
+    const preferred=voices.find(v=>/aria|jenny|samantha|ava|google us english|natural|neural/i.test(v.name) && /^en(-|_)/i.test(v.lang))
+      || voices.find(v=>/^en-US/i.test(v.lang) && !/compact|espeak/i.test(v.name))
+      || voices.find(v=>/^en/i.test(v.lang));
+    if(preferred)utterance.voice=preferred;
+    utterance.lang=preferred?.lang||'en-US';
+    utterance.rate=.94;utterance.pitch=1.04;utterance.volume=1;
     window.speechSynthesis.speak(utterance);
   }
 }
