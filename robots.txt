@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meduria.vercel.app/sitemap.xml
