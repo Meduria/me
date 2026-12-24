@@ -75,12 +75,10 @@
 /* Stack disc play / pause */
 const stackStage=document.getElementById('stack-disc-stage');
 const stackPlay=document.getElementById('stack-play');
-const stackPlayLabel=document.getElementById('stack-play-label');
 stackPlay?.addEventListener('click',()=>{
   const paused=stackStage.classList.toggle('is-paused');
   stackPlay.textContent=paused?'▶':'Ⅱ';
   stackPlay.setAttribute('aria-label',paused?'Play spinning stack disc':'Pause spinning stack disc');
-  stackPlayLabel.textContent=paused?'Paused · My stack':'Now playing · My stack';
 });
 </script>
 <style>
@@ -175,8 +173,10 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 
 
 /* Spinning stack CD */
-.stack-shell{position:relative;display:grid;grid-template-columns:minmax(280px,1.05fr) minmax(220px,.95fr);align-items:center;gap:clamp(24px,5vw,72px);min-height:390px;padding:clamp(18px,3vw,34px);border:1px solid var(--line);background:rgba(255,255,255,.22);overflow:hidden}
+.stack-shell{position:relative;display:flex;align-items:center;justify-content:center;min-height:470px;padding:30px;border:1px solid var(--line);background:rgba(255,255,255,.22);overflow:hidden}
 .stack-disc-stage{position:relative;width:min(100%,410px);aspect-ratio:1;margin:auto;isolation:isolate}
+.stack-play{position:absolute;z-index:8;right:18px;top:18px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-size:15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.stack-play:hover{background:var(--blue);color:white;border-color:var(--blue)}
 .stack-disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at center,#d8d9d5 0 8%,#aeb2b1 8.3% 8.8%,#e6e7e3 9% 15%,#a6aaa9 15.3% 15.8%,#d9dad6 16% 31%,#b8bcba 31.4% 31.8%,#e6e7e3 32% 48%,#aeb2b1 48.4% 48.8%,#d4d6d2 49% 64%,#a6aaa9 64.4% 64.8%,#dfe0dc 65% 100%);box-shadow:0 20px 45px #10182022,inset 0 0 0 1px #ffffffaa;animation:stack-disc-spin 28s linear infinite}
 .stack-disc::before{content:"";position:absolute;inset:4%;border-radius:50%;border:1px solid #ffffff80;background:repeating-radial-gradient(circle at center,transparent 0 10px,#ffffff35 10.5px 11px,transparent 11.5px 18px);pointer-events:none}
 .stack-disc::after{content:"";position:absolute;inset:43%;border-radius:50%;background:radial-gradient(circle,#f7f7f2 0 13%,#929795 14% 18%,#d4d6d2 19% 100%);border:1px solid #8e9390;box-shadow:0 0 0 5px #ffffff40;pointer-events:none}
@@ -311,11 +311,8 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 
 
 <section class="content" id="stack">
-  <div class="section-head reveal">
-    <div><div class="mono muted">Tools I work with</div><h2>The things<br>that make it.</h2></div>
-    <p>A little record of the tools behind my work. The disc keeps turning — pick an icon to open its official site.</p>
-  </div>
   <div class="stack-shell reveal">
+    <button class="stack-play" id="stack-play" type="button" aria-label="Pause spinning stack disc">Ⅱ</button>
     <div class="stack-disc-stage" id="stack-disc-stage" aria-label="Spinning disc of technology stack icons">
       <div class="stack-disc"></div>
       <div class="stack-disc-orbit">
@@ -330,15 +327,7 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
         <a class="stack-disc-link" style="--angle:288deg" href="https://developer.mozilla.org/en-US/docs/Web/API" target="_blank" rel="noopener noreferrer" aria-label="Web APIs documentation"><span class="stack-disc-icon"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" aria-hidden="true"><path d="M7 13h34v22H7zM14 20h8m-8 6h20m-20 6h12M18 8l-4 5m20-5 4 5" stroke="#3266e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="20" r="2" fill="#3266e8"/></svg></span></a>
         <a class="stack-disc-link" style="--angle:324deg" href="https://developer.mozilla.org/en-US/docs/Glossary/Localhost" target="_blank" rel="noopener noreferrer" aria-label="Localhost documentation"><span class="stack-disc-icon"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" aria-hidden="true"><rect x="5" y="7" width="38" height="27" rx="2" stroke="#3266e8" stroke-width="2.4"/><path d="M17 41h14m-7-7v7M11 14h26M14 21l4 4-4 4m8 0h9" stroke="#3266e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
-      <div class="stack-disc-center"><b>OM.</b><span>My stack</span></div>
-      <div class="stack-disc-sleeve"><div class="stack-sleeve-label">A rotating collection · 10 tools · tap to explore</div></div>
-    </div>
-    <div class="stack-copy">
-      <div class="mono">Side A · The toolkit</div>
-      <h3>On repeat.<br>In progress.</h3>
-      <p>From the fundamentals of the web to design software and backend platforms — these are the tools I use to turn ideas into working things.</p>
-      <div class="stack-copy-foot"><button class="stack-play" id="stack-play" type="button" aria-label="Pause spinning stack disc">Ⅱ</button><span class="stack-play-label" id="stack-play-label">Now playing · My stack</span></div>
-      <div class="stack-link-list"><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">Web docs ↗</a><a href="https://www.adobe.com/creativecloud.html" target="_blank" rel="noopener noreferrer">Adobe ↗</a><a href="https://firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase ↗</a><a href="https://supabase.com/" target="_blank" rel="noopener noreferrer">Supabase ↗</a></div>
+      <div class="stack-disc-sleeve" aria-hidden="true"></div>
     </div>
   </div>
 </section>
