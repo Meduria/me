@@ -173,7 +173,7 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 
 
 /* Spinning stack CD */
-.stack-shell{position:relative;display:flex;align-items:center;justify-content:center;min-height:470px;padding:30px;border:1px solid var(--line);background:rgba(255,255,255,.22);overflow:hidden}
+.stack-shell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:540px;padding:30px 30px 26px;border:1px solid var(--line);background:rgba(255,255,255,.22);overflow:hidden}.stack-caption{text-align:center;margin-top:22px}.stack-caption h2{font-size:clamp(25px,4vw,38px);line-height:1;letter-spacing:-.08em;margin:0;font-weight:800}.stack-caption p{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 0}
 .stack-disc-stage{position:relative;width:min(100%,410px);aspect-ratio:1;margin:auto;isolation:isolate}
 .stack-play{position:absolute;z-index:8;right:18px;top:18px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-size:15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .stack-play:hover{background:var(--blue);color:white;border-color:var(--blue)}
@@ -321,6 +321,7 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
       </div>
       <div class="stack-disc-sleeve" aria-hidden="true"></div>
     </div>
+    <div class="stack-caption"><h2>THE STACK</h2><p>Tools I use</p></div>
   </div>
 </section>
 
