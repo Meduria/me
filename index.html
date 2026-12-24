@@ -71,6 +71,12 @@
     }
   ]
 }
+
+/* Stack carousel controls */
+const stackTrack=document.getElementById('stack-track');
+document.getElementById('stack-prev')?.addEventListener('click',()=>stackTrack.scrollBy({left:-stackTrack.clientWidth*.8,behavior:'smooth'}));
+document.getElementById('stack-next')?.addEventListener('click',()=>stackTrack.scrollBy({left:stackTrack.clientWidth*.8,behavior:'smooth'}));
+
 </script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -162,6 +168,24 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 @keyframes arcade-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(max-width:560px){#momo-arcade-toggle{right:12px;bottom:105px}#momo-arcade{right:12px;bottom:148px;padding:12px}#momo-arcade .arcade-stage{height:190px}}
 
+
+/* Stack section */
+.stack-shell{position:relative}
+.stack-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+.stack-hint{font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stack-controls{display:flex;gap:8px}
+.stack-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);grid-auto-columns:clamp(165px,20vw,225px);gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--blue) transparent;padding:2px 2px 16px}
+.stack-card{min-height:172px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:20px;border:1px solid var(--line);background:#e9ebe7;scroll-snap-align:start;transition:transform .25s,border-color .25s,background .25s}
+.stack-card:hover{transform:translateY(-5px);border-color:var(--blue);background:#fff}
+.stack-card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.stack-icon{width:42px;height:42px;object-fit:contain;display:block}
+.stack-icon-custom{width:42px;height:42px;color:var(--blue)}
+.stack-card .stack-name{font-size:17px;font-weight:800;letter-spacing:-.05em}
+.stack-card .stack-meta{display:block;margin-top:5px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stack-arrow{font:14px var(--mono);color:var(--blue)}
+.stack-card:focus-visible,.stack-controls button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(max-width:560px){.stack-track{grid-auto-columns:155px}.stack-card{min-height:155px;padding:16px}.stack-card .stack-name{font-size:15px}.stack-hint{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -184,7 +208,7 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 <div class="wrap">
 <header>
   <a class="brand" href="#top">OM<b>.</b></a>
-  <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#building">Building</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#stack">Stack</a><a href="#building">Building</a><a href="#contact">Contact</a></nav>
   <div class="nav-right"><a class="nav-contact" href="https://wa.me/201092664583" target="_blank" rel="noopener">WhatsApp ↗</a></div>
 </header>
 <main id="top">
@@ -258,6 +282,32 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
     <div class="about-statement reveal">I enjoy turning a rough idea into a <em>clear identity</em>, then turning that identity into a digital experience people can actually use.</div>
     <div class="reveal"><p class="about-copy">My work sits across <strong>web development</strong> and <strong>brand design</strong>. I care about how a product works, how it communicates, and how it feels. I like learning by building, testing ideas in the real world, and improving the details that make an experience more useful.</p><p class="about-copy">I’m also working toward something bigger: building a startup of my own. That means thinking beyond the screen — about users, value, positioning, and the problem worth solving.</p>
       <div class="capabilities"><div class="capability"><b>Web development</b><span>Responsive websites, interfaces, interactive tools</span></div><div class="capability"><b>Brand design</b><span>Visual identity, direction, digital presence</span></div><div class="capability"><b>Product thinking</b><span>Ideas, user experience, useful features</span></div><div class="capability"><b>Entrepreneurship</b><span>Learning, experimenting, building a startup</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="content" id="stack">
+  <div class="section-head reveal">
+    <div><div class="mono muted">Tools I work with</div><h2>My stack.<br>My toolkit.</h2></div>
+    <p>A mix of web fundamentals, creative tools, backend services and development utilities. Tap any icon to explore its official website or documentation.</p>
+  </div>
+  <div class="stack-shell reveal">
+    <div class="stack-toolbar">
+      <span class="stack-hint">01 — 10 / Scroll to explore</span>
+      <div class="stack-controls"><button class="carousel-btn" id="stack-prev" type="button" aria-label="Scroll stack left">←</button><button class="carousel-btn" id="stack-next" type="button" aria-label="Scroll stack right">→</button></div>
+    </div>
+    <div class="stack-track" id="stack-track" aria-label="Technology stack">
+      <a class="stack-card" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer" aria-label="HTML — official documentation"><div class="stack-card-top"><img class="stack-icon" src="https://cdn.simpleicons.org/html5" alt="HTML5 icon" loading="lazy"><span class="stack-arrow">↗</span></div><div><div class="stack-name">HTML</div><span class="stack-meta">Structure · Web</span></div></a>
+      <a class="stack-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer" aria-label="CSS — official documentation"><div class="stack-card-top"><img class="stack-icon" src="https://cdn.simpleicons.org/css" alt="CSS icon" loading="lazy"><span class="stack-arrow">↗</span></div><div><div class="stack-name">CSS</div><span class="stack-meta">Styling · Web</span></div></a>
+      <a class="stack-card" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" aria-label="JavaScript — official documentation"><div class="stack-card-top"><img class="stack-icon" src="https://cdn.simpleicons.org/javascript" alt="JavaScript icon" loading="lazy"><span class="stack-arrow">↗</span></div><div><div class="stack-name">JavaScript</div><span class="stack-meta">Interactivity · Web</span></div></a>
+      <a class="stack-card" href="https://www.adobe.com/products/photoshop.html" target="_blank" rel="noopener noreferrer" aria-label="Adobe Photoshop — official website"><div class="stack-card-top"><img class="stack-icon" src="https://cdn.simpleicons.org/adobephotoshop" alt="Adobe Photoshop icon" loading="lazy"><span class="stack-arrow">↗</span></div><div><div class="stack-name">Photoshop</div><span class="stack-meta">Image editing · Design</span></div></a>
+      <a class="stack-card" href="https://www.adobe.com/products/illustrator.html" target="_blank" rel="noopener noreferrer" aria-label="Adobe Illustrator — official website"><div class="stack-card-top"><img class="stack-icon" src="https://cdn.simpleicons.org/adobeillustrator" alt="Adobe Illustrator icon" loading="lazy"><span class="stack-arrow">↗</span></div><div><div class="stack-name">Illustrator</div><span class="stack-meta">Vector design · Creative</span></div></a>
+      <a class="stack-card" href="https://firebase.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Firebase — official website"><div class="stack-card-top"><img class="stack-icon" src="https://cdn.simpleicons.org/firebase" alt="Firebase icon" loading="lazy"><span class="stack-arrow">↗</span></div><div><div class="stack-name">Firebase</div><span class="stack-meta">Backend platform</span></div></a>
+      <a class="stack-card" href="https://supabase.com/docs" target="_blank" rel="noopener noreferrer" aria-label="Supabase — official documentation"><div class="stack-card-top"><img class="stack-icon" src="https://cdn.simpleicons.org/supabase" alt="Supabase icon" loading="lazy"><span class="stack-arrow">↗</span></div><div><div class="stack-name">Supabase</div><span class="stack-meta">Backend platform</span></div></a>
+      <a class="stack-card" href="https://www.phpmyadmin.net/" target="_blank" rel="noopener noreferrer" aria-label="phpMyAdmin — official website"><div class="stack-card-top"><img class="stack-icon" src="https://cdn.simpleicons.org/phpmyadmin" alt="phpMyAdmin icon" loading="lazy"><span class="stack-arrow">↗</span></div><div><div class="stack-name">phpMyAdmin</div><span class="stack-meta">Database management</span></div></a>
+      <a class="stack-card" href="https://developer.mozilla.org/en-US/docs/Web/API" target="_blank" rel="noopener noreferrer" aria-label="Web APIs — MDN documentation"><div class="stack-card-top"><svg class="stack-icon-custom" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M7 13h34v22H7zM14 20h8m-8 6h20m-20 6h12M18 8l-4 5m20-5 4 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="20" r="2" fill="currentColor"/></svg><span class="stack-arrow">↗</span></div><div><div class="stack-name">APIs</div><span class="stack-meta">Integration · Web</span></div></a>
+      <a class="stack-card" href="https://developer.mozilla.org/en-US/docs/Glossary/Localhost" target="_blank" rel="noopener noreferrer" aria-label="Localhost — MDN explanation"><div class="stack-card-top"><svg class="stack-icon-custom" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="7" width="38" height="27" rx="2" stroke="currentColor" stroke-width="2.4"/><path d="M17 41h14m-7-7v7M11 14h26M14 21l4 4-4 4m8 0h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="stack-arrow">↗</span></div><div><div class="stack-name">Localhost</div><span class="stack-meta">Local development</span></div></a>
     </div>
   </div>
 </section>
