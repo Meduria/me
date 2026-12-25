@@ -371,6 +371,40 @@ body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.
 
 </style>
 <script>try{const savedTheme=localStorage.getItem("omar-portfolio-theme");const initialTheme=savedTheme|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=initialTheme;}catch(e){document.documentElement.dataset.theme="light"}</script>
+
+<style>
+/* First-visit hero entrance */
+@keyframes introRise{
+  from{opacity:0;transform:translate3d(0,24px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes introArt{
+  from{opacity:0;transform:translate3d(28px,0,0) scale(.97)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes introPortrait{
+  from{opacity:0;transform:translate3d(0,24px,0) rotate(8deg) scale(.94)}
+  to{opacity:1;transform:translate3d(0,0,0) rotate(3deg) scale(1)}
+}
+@keyframes introLine{
+  from{opacity:0;transform:scaleX(0)}
+  to{opacity:1;transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:no-preference){
+  header{animation:introRise .65s cubic-bezier(.2,.7,.2,1) both}
+  .hero .eyebrow{animation:introRise .65s .12s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1{animation:introRise .8s .22s cubic-bezier(.2,.7,.2,1) both}
+  .hero .intro{animation:introRise .7s .4s cubic-bezier(.2,.7,.2,1) both}
+  .hero .actions{animation:introRise .7s .52s cubic-bezier(.2,.7,.2,1) both}
+  .hero-art{animation:introArt .95s .25s cubic-bezier(.2,.7,.2,1) both}
+  .hero-art .portrait{animation:introPortrait 1s .48s cubic-bezier(.2,.7,.2,1) both}
+  .hero-art .interest-ticker{animation:introRise .7s .65s cubic-bezier(.2,.7,.2,1) both}
+  .hero-art .hero-note{animation:introRise .65s .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero-bottom{animation:introRise .65s .9s cubic-bezier(.2,.7,.2,1) both}
+  .eyebrow:before{transform-origin:left;animation:introLine .7s .35s ease-out both}
+}
+</style>
+
 </head>
 <body>
 <div class="noise"></div><div class="cursor" id="cursor"></div>
