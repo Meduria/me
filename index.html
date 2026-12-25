@@ -120,15 +120,15 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 @media(prefers-reduced-motion:reduce){.startup-image .rays{animation:none}}
 
 /* Spinning stack CD */
-.stack-shell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:540px;padding:30px 30px 26px;border:1px solid var(--line);background:rgba(255,255,255,.22);overflow:hidden}.stack-caption{text-align:center;margin-top:22px}.stack-caption h2{font-size:clamp(25px,4vw,38px);line-height:1;letter-spacing:-.08em;margin:0;font-weight:800}.stack-caption p{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 0}
-.stack-disc-stage{position:relative;width:min(100%,410px);aspect-ratio:1;margin:auto;isolation:isolate}
+.stack-shell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;width:100%;padding:0;border:0;background:transparent;overflow:visible}.stack-caption{text-align:center;margin-top:22px}.stack-caption h2{font-size:clamp(25px,4vw,38px);line-height:1;letter-spacing:-.08em;margin:0;font-weight:800}.stack-caption p{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 0}
+.stack-disc-stage{--orbit-radius:clamp(150px,19vw,275px);position:relative;width:min(100%,720px);aspect-ratio:1;margin:auto;isolation:isolate}
 .stack-play{position:absolute;z-index:8;right:18px;top:18px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-size:15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .stack-play:hover{background:var(--blue);color:white;border-color:var(--blue)}
 .stack-disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at center,#d8d9d5 0 8%,#aeb2b1 8.3% 8.8%,#e6e7e3 9% 15%,#a6aaa9 15.3% 15.8%,#d9dad6 16% 31%,#b8bcba 31.4% 31.8%,#e6e7e3 32% 48%,#aeb2b1 48.4% 48.8%,#d4d6d2 49% 64%,#a6aaa9 64.4% 64.8%,#dfe0dc 65% 100%);box-shadow:0 20px 45px #10182022,inset 0 0 0 1px #ffffffaa;animation:stack-disc-spin 28s linear infinite}
 .stack-disc::before{content:"";position:absolute;inset:4%;border-radius:50%;border:1px solid #ffffff80;background:repeating-radial-gradient(circle at center,transparent 0 10px,#ffffff35 10.5px 11px,transparent 11.5px 18px);pointer-events:none}
 .stack-disc::after{content:"";position:absolute;inset:43%;border-radius:50%;background:radial-gradient(circle,#f7f7f2 0 13%,#929795 14% 18%,#d4d6d2 19% 100%);border:1px solid #8e9390;box-shadow:0 0 0 5px #ffffff40;pointer-events:none}
 .stack-disc-orbit{position:absolute;inset:0;animation:stack-disc-spin 28s linear infinite}
-.stack-disc-link{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;display:grid;place-items:center;transform:rotate(var(--angle)) translateY(-157px);text-decoration:none;z-index:2}
+.stack-disc-link{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;display:grid;place-items:center;transform:rotate(var(--angle)) translateY(calc(-1 * var(--orbit-radius)));text-decoration:none;z-index:2}
 .stack-disc-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#f8f8f4;border:1px solid #a9aeaa;box-shadow:0 5px 14px #15202b25;animation:stack-disc-counter 28s linear infinite;transition:transform .2s,box-shadow .2s}
 .stack-disc-link:hover .stack-disc-icon,.stack-disc-link:focus-visible .stack-disc-icon{transform:scale(1.16);box-shadow:0 8px 20px #15202b40}
 .stack-disc-icon img{width:30px;height:30px;object-fit:contain;display:block}
@@ -154,8 +154,8 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 @keyframes stack-disc-spin{to{transform:rotate(360deg)}}
 @keyframes stack-disc-counter{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.stack-disc,.stack-disc-orbit,.stack-disc-icon{animation:none!important}}
-@media(max-width:700px){.stack-shell{grid-template-columns:1fr;gap:20px;padding:18px 12px 24px}.stack-disc-stage{width:min(100%,340px)}.stack-disc-link{transform:rotate(var(--angle)) translateY(-130px)}.stack-disc-icon{width:44px;height:44px}.stack-disc-icon img{width:27px;height:27px}.stack-disc-icon .adobe-icon{width:38px;height:38px}.stack-copy{text-align:center;margin:auto}.stack-copy p{margin-inline:auto}.stack-copy-foot{justify-content:center}.stack-link-list{justify-content:center}}
-@media(max-width:380px){.stack-disc-link{transform:rotate(var(--angle)) translateY(-112px);width:46px;height:46px;margin:-23px}.stack-disc-icon{width:40px;height:40px}}
+@media(max-width:700px){.stack-shell{gap:0;padding:0}.stack-disc-stage{--orbit-radius:clamp(110px,34vw,190px);width:min(100%,92vw)}.stack-disc-icon{width:44px;height:44px}.stack-disc-icon img{width:27px;height:27px}.stack-disc-icon .adobe-icon{width:38px;height:38px}.stack-copy{text-align:center;margin:auto}.stack-copy p{margin-inline:auto}.stack-copy-foot{justify-content:center}.stack-link-list{justify-content:center}}
+@media(max-width:380px){.stack-disc-stage{--orbit-radius:clamp(105px,34vw,130px)}.stack-disc-link{width:46px;height:46px;margin:-23px}.stack-disc-icon{width:40px;height:40px}}
 
 /* Accessible light / dark theme */
 :root{color-scheme:light;transition:background-color .25s,color .25s}
@@ -441,7 +441,6 @@ body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.
         <a class="stack-disc-link" style="--angle:304.6154deg" href="https://developer.mozilla.org/en-US/docs/Web/API" target="_blank" rel="noopener noreferrer" aria-label="Web APIs documentation"><span class="stack-disc-icon"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" aria-hidden="true"><path d="M7 13h34v22H7zM14 20h8m-8 6h20m-20 6h12M18 8l-4 5m20-5 4 5" stroke="#3266e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="20" r="2" fill="#3266e8"/></svg></span></a>
         <a class="stack-disc-link" style="--angle:332.3077deg" href="https://developer.mozilla.org/en-US/docs/Glossary/Localhost" target="_blank" rel="noopener noreferrer" aria-label="Localhost documentation"><span class="stack-disc-icon"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" aria-hidden="true"><rect x="5" y="7" width="38" height="27" rx="2" stroke="#3266e8" stroke-width="2.4"/><path d="M17 41h14m-7-7v7M11 14h26M14 21l4 4-4 4m8 0h9" stroke="#3266e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
-      <div class="stack-disc-sleeve" aria-hidden="true"></div>
     </div>
     <div class="stack-caption"><h2>THE STACK</h2><p>Tools I use</p></div>
   </div>
