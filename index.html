@@ -343,17 +343,30 @@ body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.
   .mobile-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
   .mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
   header nav#mobile-navigation{
-    display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:30;
+    display:grid;position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:30;
     grid-template-columns:repeat(2,minmax(0,1fr));gap:0;
     padding:9px;background:var(--paper);border:1px solid var(--line);
-    box-shadow:0 12px 28px #0002
+    box-shadow:0 12px 28px #0002;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transform:translateY(-10px) scale(.985);transform-origin:top center;
+    transition:opacity .24s ease,transform .3s cubic-bezier(.2,.75,.2,1),visibility .3s
   }
-  header nav#mobile-navigation.is-open{display:grid}
+  header nav#mobile-navigation.is-open{
+    opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)
+  }
   header nav#mobile-navigation a{
     display:flex;align-items:center;min-height:46px;padding:0 12px;
     font:10px var(--mono);font-size:10px;color:var(--ink);
-    border-bottom:1px solid var(--line)
+    border-bottom:1px solid var(--line);
+    opacity:0;transform:translateY(-7px);
+    transition:opacity .22s ease,transform .28s cubic-bezier(.2,.75,.2,1)
   }
+  header nav#mobile-navigation.is-open a{opacity:1;transform:translateY(0)}
+  header nav#mobile-navigation.is-open a:nth-child(1){transition-delay:.04s}
+  header nav#mobile-navigation.is-open a:nth-child(2){transition-delay:.08s}
+  header nav#mobile-navigation.is-open a:nth-child(3){transition-delay:.12s}
+  header nav#mobile-navigation.is-open a:nth-child(4){transition-delay:.16s}
+  header nav#mobile-navigation.is-open a:nth-child(5){transition-delay:.2s}
   header nav#mobile-navigation a:last-child{grid-column:1/-1}
   header nav#mobile-navigation a:after{display:none}
   header nav#mobile-navigation a:active{color:var(--blue)}
