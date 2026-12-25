@@ -209,7 +209,36 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 @media(prefers-reduced-motion:reduce){.stack-disc,.stack-disc-orbit,.stack-disc-icon{animation:none!important}}
 @media(max-width:700px){.stack-shell{grid-template-columns:1fr;gap:20px;padding:18px 12px 24px}.stack-disc-stage{width:min(100%,340px)}.stack-disc-link{transform:rotate(var(--angle)) translateY(-130px)}.stack-disc-icon{width:44px;height:44px}.stack-disc-icon img{width:27px;height:27px}.stack-disc-icon .adobe-icon{width:38px;height:38px}.stack-copy{text-align:center;margin:auto}.stack-copy p{margin-inline:auto}.stack-copy-foot{justify-content:center}.stack-link-list{justify-content:center}}
 @media(max-width:380px){.stack-disc-link{transform:rotate(var(--angle)) translateY(-112px);width:46px;height:46px;margin:-23px}.stack-disc-icon{width:40px;height:40px}}
+
+/* Accessible light / dark theme */
+:root{color-scheme:light;transition:background-color .25s,color .25s}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#101419;--ink:#edf2f6;--muted:#a2adb7;--line:rgba(237,242,246,.18)}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);font:10px var(--mono);text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.theme-toggle:hover{border-color:var(--blue);background:rgba(8,120,220,.1)}
+.theme-icon{font:16px Arial,sans-serif;line-height:1}
+body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.preview-top,.preview-wrap,.capability,.project-tags span,.pill,.carousel-btn{transition:background-color .25s,color .25s,border-color .25s}
+:root[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .cursor{mix-blend-mode:screen}
+:root[data-theme="dark"] .intro,:root[data-theme="dark"] .slide-info p,:root[data-theme="dark"] .startup-panel p{color:#b7c1ca}
+:root[data-theme="dark"] .interest-ticker{background:rgba(16,20,25,.92);border-color:rgba(237,242,246,.25)}
+:root[data-theme="dark"] .carousel-viewport{background:#18212a}
+:root[data-theme="dark"] .preview-wrap{background:#202b35}
+:root[data-theme="dark"] .preview-top{background:#192129ed;border-color:rgba(237,242,246,.16)}
+:root[data-theme="dark"] .preview-address{color:#aeb9c2}
+:root[data-theme="dark"] .preview-overlay{background:linear-gradient(135deg,#202b35,#172b3b);color:#edf2f6}
+:root[data-theme="dark"] .startup-panel{background:#192129}
+:root[data-theme="dark"] .hero-note{box-shadow:5px 6px 0 rgba(0,0,0,.28)}
+:root[data-theme="dark"] .nav-contact,:root[data-theme="dark"] .pill.primary,:root[data-theme="dark"] .project-actions a:first-child{background:#edf2f6;color:#101419}
+:root[data-theme="dark"] .nav-contact:hover,:root[data-theme="dark"] .pill.primary:hover,:root[data-theme="dark"] .project-actions a:hover{background:var(--blue);color:#fff}
+:root[data-theme="dark"] .pill{border-color:var(--ink)}
+:root[data-theme="dark"] .project-actions a{border-color:var(--ink)}
+:root[data-theme="dark"] .github-row a{color:var(--ink)}
+:root[data-theme="dark"] h1 .stroke{-webkit-text-stroke-color:var(--ink)}
+:root[data-theme="dark"] .portrait{border-color:var(--paper)}
+@media(prefers-reduced-motion:reduce){:root{transition:none}body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.preview-top,.preview-wrap,.capability,.project-tags span,.pill,.carousel-btn{transition:none}}
+
 </style>
+<script>try{const savedTheme=localStorage.getItem("omar-portfolio-theme");const initialTheme=savedTheme|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=initialTheme;}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <div class="noise"></div><div class="cursor" id="cursor"></div>
@@ -232,7 +261,7 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 <header>
   <a class="brand" href="#top">OM<b>.</b></a>
   <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#stack">Stack</a><a href="#building">Building</a><a href="#contact">Contact</a></nav>
-  <div class="nav-right"><a class="nav-contact" href="https://wa.me/201092664583" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+  <div class="nav-right"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button><a class="nav-contact" href="https://wa.me/201092664583" target="_blank" rel="noopener">WhatsApp ↗</a></div>
 </header>
 <main id="top">
 <section class="hero" style="border:0;padding-top:0">
@@ -496,6 +525,31 @@ if(!momoReduced){
   setInterval(()=>{if(!document.hidden && !momo.classList.contains('talking'))momoTalk(momoMessages[momoMessageIndex++%momoMessages.length])},11500);
 }
 addEventListener('resize',()=>{momoX=Math.min(momoX,Math.max(12,innerWidth-88));momo.style.left=momoX+'px'});
+
+</script>
+<script>
+
+/* Theme switcher: remembers the visitor's choice. */
+(()=>{
+ const root=document.documentElement;
+ const toggle=document.getElementById('theme-toggle');
+ if(!toggle)return;
+ const icon=toggle.querySelector('.theme-icon');
+ const label=toggle.querySelector('.theme-label');
+ const meta=document.querySelector('meta[name="theme-color"]');
+ function applyTheme(theme,save=true){
+  const dark=theme==='dark';
+  root.dataset.theme=dark?'dark':'light';
+  toggle.setAttribute('aria-pressed',String(dark));
+  toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  icon.textContent=dark?'☀':'☾';
+  label.textContent=dark?'Light':'Dark';
+  if(meta)meta.setAttribute('content',dark?'#101419':'#f3f4f1');
+  if(save){try{localStorage.setItem('omar-portfolio-theme',dark?'dark':'light')}catch(e){}}
+ }
+ applyTheme(root.dataset.theme||'light',false);
+ toggle.addEventListener('click',()=>applyTheme(root.dataset.theme==='dark'?'light':'dark'));
+})();
 
 </script>
 </body>
