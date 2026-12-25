@@ -319,6 +319,14 @@ body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.
   :root[data-theme="dark"] *,:root[data-theme="dark"] *::before,:root[data-theme="dark"] *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 
+
+/* Mascot ink stays true black in both color modes */
+#momo-mascot .momo-body,
+#momo-mascot .momo-ear{border-color:#000!important}
+#momo-mascot .momo-eye{background:#000!important}
+#momo-mascot .momo-mouth{border-bottom-color:#000!important}
+#momo-mascot .momo-foot{background:#000!important}
+
 </style>
 <script>try{const savedTheme=localStorage.getItem("omar-portfolio-theme");const initialTheme=savedTheme|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=initialTheme;}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
