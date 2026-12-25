@@ -119,59 +119,6 @@ h1 .blue{background:linear-gradient(transparent 64%,var(--yellow) 64%,var(--yell
 @keyframes blink{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.startup-image .rays{animation:none}}
 
-/* roaming portfolio mascot */
-#momo-mascot{position:fixed;left:calc(100vw - 92px);bottom:16px;z-index:40;width:76px;height:92px;display:grid;place-items:end center;pointer-events:none;transition:left .08s linear}
-#momo-mascot .momo-bubble{position:absolute;bottom:91px;left:50%;width:max-content;max-width:min(230px,72vw);padding:10px 13px;background:var(--ink);color:var(--paper);border:1px solid var(--yellow);font:10px/1.5 var(--mono);letter-spacing:.01em;opacity:0;transform:translate(-50%,8px) scale(.96);transition:opacity .22s,transform .22s;pointer-events:none;box-shadow:4px 4px 0 #11131520}
-#momo-mascot.talking .momo-bubble{opacity:1;transform:translate(-50%,0) scale(1)}
-#momo-mascot .momo-bubble:after{content:"";position:absolute;bottom:-7px;left:calc(50% - 5px);width:10px;height:10px;background:var(--ink);border-right:1px solid var(--yellow);border-bottom:1px solid var(--yellow);transform:rotate(45deg)}
-#momo-mascot .momo-tap{width:70px;height:76px;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;position:relative;filter:drop-shadow(3px 5px 0 #11131520);animation:momo-hop 2.8s ease-in-out infinite}
-#momo-mascot .momo-body{position:absolute;left:8px;top:9px;width:54px;height:57px;background:var(--yellow);border:2px solid var(--ink);border-radius:48% 48% 42% 42%;transform:rotate(-4deg)}
-#momo-mascot .momo-ear{position:absolute;top:-7px;width:17px;height:23px;background:var(--yellow);border:2px solid var(--ink);border-radius:90% 10% 60% 20%;z-index:-1}
-#momo-mascot .momo-ear.left{left:7px;transform:rotate(-22deg)}#momo-mascot .momo-ear.right{right:7px;transform:scaleX(-1) rotate(-22deg)}
-#momo-mascot .momo-eye{position:absolute;top:24px;width:5px;height:8px;border-radius:50%;background:var(--ink);animation:momo-blink 4.5s infinite}
-#momo-mascot .momo-eye.left{left:17px}#momo-mascot .momo-eye.right{right:17px}
-#momo-mascot .momo-mouth{position:absolute;left:22px;top:38px;width:10px;height:6px;border-bottom:2px solid var(--ink);border-radius:0 0 10px 10px}
-#momo-mascot .momo-foot{position:absolute;bottom:1px;width:17px;height:10px;background:var(--ink);border-radius:50%}
-#momo-mascot .momo-foot.left{left:13px}#momo-mascot .momo-foot.right{right:13px}
-#momo-mascot .momo-spark{position:absolute;right:-2px;top:2px;color:var(--blue);font-size:18px;animation:momo-twinkle 1.8s ease-in-out infinite}
-#momo-mascot .momo-tap:focus-visible{outline:2px solid var(--blue);outline-offset:5px;border-radius:20px}
-@keyframes momo-hop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(3deg)}}
-@keyframes momo-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
-@keyframes momo-twinkle{50%{opacity:.25;transform:rotate(35deg) scale(.7)}}
-@media(max-width:560px){#momo-mascot{bottom:10px;transform:scale(.88);transform-origin:bottom left}}
-@media(prefers-reduced-motion:reduce){#momo-mascot .momo-tap,#momo-mascot .momo-eye,#momo-mascot .momo-spark{animation:none!important}#momo-mascot{transition:none!important}}
-
-
-/* Momo's mini arcade — full playable games */
-#momo-arcade-toggle{position:fixed;right:18px;bottom:112px;z-index:41;border:1px solid var(--ink);background:var(--yellow);color:var(--ink);padding:10px 14px;border-radius:99px;font:10px var(--mono);text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 #11131525}
-#momo-arcade{position:fixed;right:18px;bottom:158px;z-index:42;width:min(450px,calc(100vw - 24px));padding:16px;background:var(--paper);border:1px solid var(--ink);box-shadow:7px 7px 0 #11131525;display:none}
-#momo-arcade.open{display:block;animation:arcade-in .2s ease-out}
-#momo-arcade h4{font-size:20px;letter-spacing:-.06em;margin:0 0 3px}
-#momo-arcade .arcade-sub{font:9px var(--mono);color:var(--muted);margin-bottom:12px}
-#momo-arcade .arcade-tabs{display:flex;gap:6px;margin-bottom:10px}
-#momo-arcade button{cursor:pointer;font:9px var(--mono);touch-action:manipulation}
-#momo-arcade .arcade-tabs button{border:1px solid var(--ink);padding:8px 11px;background:transparent;border-radius:99px}
-#momo-arcade .arcade-tabs button.active{background:var(--yellow);border-color:var(--ink);color:var(--ink)}
-#momo-arcade .arcade-stage{height:205px;background:#e5e9e8;border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
-#momo-arcade canvas{display:block;width:100%;height:100%;touch-action:none}
-#momo-arcade .arcade-score{display:flex;justify-content:space-between;gap:8px;font:9px var(--mono);margin:9px 0;color:var(--ink)}
-#momo-arcade .arcade-status{font-size:10px;color:var(--muted);line-height:1.5;min-height:15px}
-#momo-arcade .arcade-action{border:1px solid var(--ink);padding:9px 13px;background:var(--ink);color:white;border-radius:99px}
-#momo-arcade .arcade-action:hover{background:var(--yellow);color:var(--ink)}
-#momo-arcade .arcade-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;min-height:38px}
-#momo-arcade .control-hint{font:9px/1.5 var(--mono);color:var(--muted)}
-#momo-arcade .dpad{display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,29px);gap:3px}
-#momo-arcade .dpad button{border:1px solid var(--ink);background:#fff;border-radius:5px;font-size:13px}
-#momo-arcade .dpad .up{grid-column:2}#momo-arcade .dpad .left{grid-column:1;grid-row:2}
-#momo-arcade .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(100%,290px);padding:10px}
-#momo-arcade .memory-card{height:40px;border:1px solid var(--ink);background:var(--yellow);font-size:19px;border-radius:5px}
-#momo-arcade .memory-card.flipped,#momo-arcade .memory-card.matched{background:white}
-#momo-arcade .arcade-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
-#momo-arcade .arcade-close{border:0;background:transparent;font-size:20px}
-@keyframes arcade-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@media(max-width:560px){#momo-arcade-toggle{right:12px;bottom:105px}#momo-arcade{right:12px;bottom:148px;padding:12px}#momo-arcade .arcade-stage{height:190px}}
-
-
 /* Spinning stack CD */
 .stack-shell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:540px;padding:30px 30px 26px;border:1px solid var(--line);background:rgba(255,255,255,.22);overflow:hidden}.stack-caption{text-align:center;margin-top:22px}.stack-caption h2{font-size:clamp(25px,4vw,38px);line-height:1;letter-spacing:-.08em;margin:0;font-weight:800}.stack-caption p{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 0}
 .stack-disc-stage{position:relative;width:min(100%,410px);aspect-ratio:1;margin:auto;isolation:isolate}
@@ -320,14 +267,6 @@ body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.
 }
 
 
-/* Mascot ink stays true black in both color modes */
-#momo-mascot .momo-body,
-#momo-mascot .momo-ear{border-color:#000!important}
-#momo-mascot .momo-eye{background:#000!important}
-#momo-mascot .momo-mouth{border-bottom-color:#000!important}
-#momo-mascot .momo-foot{background:#000!important}
-
-
 /* Compact mobile navigation */
 .mobile-menu-toggle{display:none}
 @media(max-width:560px){
@@ -421,21 +360,6 @@ body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.
 </head>
 <body>
 <div class="noise"></div><div class="cursor" id="cursor"></div>
-<div id="momo-mascot" aria-label="Momo, the portfolio mascot">
-  <div class="momo-bubble" id="momo-line" role="status" aria-live="polite">Hey! I'm Momo. Tap me 👋</div>
-  <button class="momo-tap" id="momo-tap" type="button" aria-label="Talk to Momo">
-    <span class="momo-body"><i class="momo-ear left"></i><i class="momo-ear right"></i><i class="momo-eye left"></i><i class="momo-eye right"></i><i class="momo-mouth"></i></span>
-    <span class="momo-foot left"></span><span class="momo-foot right"></span><span class="momo-spark">✳</span>
-  </button>
-</div>
-<button id="momo-arcade-toggle" type="button" aria-expanded="false">✦ Play with Momo</button>
-<section id="momo-arcade" aria-label="Momo mini games">
-  <div class="arcade-head"><div><h4>Momo's mini arcade</h4><div class="arcade-sub">A tiny break. A little fun.</div></div><button class="arcade-close" id="arcade-close" aria-label="Close games">×</button></div>
-  <div class="arcade-tabs"><button class="active" data-game="dash">Momo Dash</button><button data-game="maze">Momo Maze</button><button data-game="memory">Memory</button></div>
-  <div class="arcade-stage" id="arcade-stage"><canvas id="momo-game-canvas" width="640" height="300" aria-label="Momo game play area"></canvas></div>
-  <div class="arcade-score"><span id="arcade-status" class="arcade-status">Jump over obstacles. Collect stars. Survive.</span><span id="arcade-score">BEST 0</span></div>
-  <div class="arcade-controls" id="arcade-controls"><span class="control-hint">SPACE / ↑ / TAP to jump · ↓ to slide</span><button class="arcade-action" id="arcade-start">Start run ↗</button></div>
-</section>
 <div class="wrap">
 <header>
   <a class="brand" href="#top">OM<b>.</b></a>
@@ -580,131 +504,6 @@ function go(n){index=(n+slideEls.length)%slideEls.length;slides.style.transform=
 document.getElementById('prev').addEventListener('click',()=>go(index-1));document.getElementById('next').addEventListener('click',()=>go(index+1));go(0);
 let touchStart=0;document.getElementById('carousel').addEventListener('touchstart',e=>touchStart=e.changedTouches[0].screenX,{passive:true});document.getElementById('carousel').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStart;if(Math.abs(dx)>55)go(index+(dx<0?1:-1))},{passive:true});
 document.getElementById('year').textContent=new Date().getFullYear();
-
-/* Momo Arcade: Momo Dash, Momo Maze and Memory Challenge */
-const arcade=document.getElementById('momo-arcade'),arcadeToggle=document.getElementById('momo-arcade-toggle');
-const arcadeStage=document.getElementById('arcade-stage'),arcadeStatus=document.getElementById('arcade-status'),arcadeScore=document.getElementById('arcade-score');
-let arcadeStart=document.getElementById('arcade-start');const arcadeControls=document.getElementById('arcade-controls');
-let gameCanvas=document.getElementById('momo-game-canvas'),ctx=gameCanvas.getContext('2d');
-let activeGame='dash',gameRAF=0,gameRunning=false,lastFrame=0,gameState=null,memoryDeck=[],memoryOpen=[],memoryLock=false,memoryMoves=0,memoryMatches=0;
-const W=640,H=300;
-arcadeToggle.addEventListener('click',()=>{const open=!arcade.classList.contains('open');arcade.classList.toggle('open',open);arcadeToggle.setAttribute('aria-expanded',String(open));if(open)momoTalk("The arcade is open. Think you can beat my high score?");else stopArcade()});
-document.getElementById('arcade-close').addEventListener('click',()=>{arcade.classList.remove('open');arcadeToggle.setAttribute('aria-expanded','false');stopArcade()});
-document.querySelectorAll('#momo-arcade [data-game]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('#momo-arcade [data-game]').forEach(b=>b.classList.toggle('active',b===button));activeGame=button.dataset.game;showGameIntro()}));
-function stopArcade(){gameRunning=false;if(gameRAF)cancelAnimationFrame(gameRAF);gameRAF=0}
-function clearControls(){arcadeControls.innerHTML='<span class="control-hint"></span><button class="arcade-action" id="arcade-start">Start ↗</button>';arcadeStart= document.getElementById('arcade-start');arcadeStart.addEventListener('click',startSelectedGame)}
-function showGameIntro(){
- stopArcade();arcadeStage.innerHTML='<canvas id="momo-game-canvas" width="640" height="300"></canvas>';gameCanvas=document.getElementById('momo-game-canvas');ctx=gameCanvas.getContext('2d');clearControls();
- const intros={dash:'RUN, JUMP & SLIDE. Collect stars, dodge hazards and survive as the pace rises.',maze:'ESCAPE THE MAZE. Collect 3 crystals, avoid the roaming shadow, then reach the exit.',memory:'MEMORY CHALLENGE. Match 8 pairs in a 4×4 board. Fewer moves earn a better rank.'};
- arcadeStatus.textContent=intros[activeGame];arcadeScore.textContent=activeGame==='dash'?'BEST '+(Number(sessionStorage.getItem('momoDashBest'))||0):activeGame==='maze'?'3 CRYSTALS · 3 LIVES':'8 PAIRS · 0 MOVES';
- arcadeControls.querySelector('.control-hint').textContent=activeGame==='dash'?'SPACE / ↑ / TAP jump · ↓ slide':activeGame==='maze'?'ARROW KEYS / WASD · D-PAD':'Remember the cards. Momo is watching.';
- drawAttractScreen();
-}
-function drawAttractScreen(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#dce4e1';ctx.fillRect(0,0,W,H);ctx.fillStyle='#111315';ctx.font='bold 24px Manrope,Arial';ctx.textAlign='center';ctx.fillText(activeGame==='dash'?'MOMO DASH':activeGame==='maze'?'MOMO MAZE':'MEMORY WITH MOMO',W/2,105);ctx.font='14px Manrope,Arial';ctx.fillStyle='#596164';ctx.fillText(activeGame==='dash'?'A little courage. A lot of timing.':activeGame==='maze'?'The shadow is getting closer…':'Can you beat Momo’s memory?',W/2,137);drawMomo(ctx, W/2-22,165,1);ctx.textAlign='left'}
-function drawMomo(c,x,y,scale=1){
- c.save();c.translate(x,y);c.scale(scale,scale);c.fillStyle='#ffd60a';c.strokeStyle='#111315';c.lineWidth=3;
- c.beginPath();c.moveTo(8,13);c.lineTo(5,-5);c.quadraticCurveTo(16,-1,20,8);c.lineTo(39,8);c.quadraticCurveTo(45,-2,55,-5);c.lineTo(53,15);c.quadraticCurveTo(62,48,43,57);c.quadraticCurveTo(22,64,6,49);c.quadraticCurveTo(-4,35,8,13);c.closePath();c.fill();c.stroke();
- c.fillStyle='#111315';c.beginPath();c.arc(18,28,3,0,Math.PI*2);c.arc(42,28,3,0,Math.PI*2);c.fill();c.beginPath();c.arc(30,39,5,0,Math.PI);c.stroke();c.restore();
-}
-function startSelectedGame(){if(activeGame==='dash')startDash();else if(activeGame==='maze')startMaze();else startMemoryGame()}
-function finishGame(message){gameRunning=false;if(gameRAF)cancelAnimationFrame(gameRAF);gameRAF=0;arcadeStatus.textContent=message;arcadeStart.textContent='Play again ↗';momoTalk(message)}
-function dashInput(type){if(!gameRunning||activeGame!=='dash')return;const p=gameState.player;if(type==='jump'&&p.grounded){p.vy=-690;p.grounded=false;p.sliding=false}else if(type==='slide'&&p.grounded){p.sliding=true;p.slideUntil=performance.now()+480}}
-function startDash(){
- stopArcade();activeGame='dash';gameRunning=true;lastFrame=0;
- gameState={player:{x:92,y:215,vy:0,grounded:true,sliding:false,slideUntil:0},obstacles:[],coins:[],speed:285,distance:0,score:0,stars:0,lives:3,spawn:0,coinSpawn:0,invuln:0,ground:0};
- arcadeScore.textContent='STARS 0 · ♥♥♥';arcadeStatus.textContent='Go!';arcadeStart.textContent='Restart ↻';arcadeControls.innerHTML='<button class="arcade-action" id="dash-slide">Slide ↓</button><span class="control-hint">SPACE / ↑ / TAP jump</span><button class="arcade-action" id="arcade-start">Restart ↻</button>';arcadeStart=document.getElementById('arcade-start');arcadeStart.addEventListener('click',startDash);document.getElementById('dash-slide').addEventListener('pointerdown',e=>{e.preventDefault();dashInput('slide')});
- gameCanvas.onpointerdown=e=>{e.preventDefault();dashInput('jump')};requestAnimationFrame(dashLoop);
-}
-function dashLoop(t){if(!gameRunning||activeGame!=='dash')return;const dt=Math.min((t-(lastFrame||t))/1000,.035);lastFrame=t;const g=gameState,p=g.player;g.distance+=g.speed*dt;g.speed=Math.min(570,285+g.distance*.018);g.spawn-=dt;g.coinSpawn-=dt;g.invuln=Math.max(0,g.invuln-dt);
- if(g.spawn<=0){const type=Math.random()<.55?'crate':'bird';g.obstacles.push({x:W+20,w:type==='crate'?31:39,h:type==='crate'?42:28,y:type==='crate'?222:213,type});g.spawn=Math.max(.72,1.45-(g.speed-285)/420)+(Math.random()*.38)}
- if(g.coinSpawn<=0){g.coins.push({x:W+20,y:150+Math.random()*62,r:9});g.coinSpawn=.85+Math.random()*.75}
- p.vy+=1750*dt;p.y+=p.vy*dt;if(p.y>=215){p.y=215;p.vy=0;p.grounded=true}if(p.sliding&&t>p.slideUntil)p.sliding=false;
- for(const o of g.obstacles)o.x-=g.speed*dt;for(const coin of g.coins)coin.x-=g.speed*dt;
- const px=p.x+4,py=p.y+(p.sliding?28:0),pw=p.sliding?51:42,ph=p.sliding?20:43;
- for(const o of g.obstacles){const oy=o.y,oh=o.h;if(g.invuln<=0&&px<o.x+o.w-5&&px+pw>o.x+5&&py<oy+oh&&py+ph>oy){g.lives--;g.invuln=1.15;o.x=-100;arcadeScore.textContent='STARS '+g.stars+' · '+'♥'.repeat(g.lives)+'♡'.repeat(3-g.lives);if(g.lives<=0){drawDash();const best=Math.max(g.score,Number(sessionStorage.getItem('momoDashBest'))||0);sessionStorage.setItem('momoDashBest',best);finishGame('Momo ran out of lives. Score: '+g.score+' · Best: '+best);return}}}
- g.coins=g.coins.filter(c=>{if(Math.hypot(c.x-(p.x+23),c.y-(p.y+22))<27){g.stars++;g.score+=100;return false}return c.x>-20});
- g.obstacles=g.obstacles.filter(o=>o.x>-60);g.score+=Math.floor(g.speed*dt*.035);arcadeScore.textContent='SCORE '+g.score+' · ★ '+g.stars+' · '+'♥'.repeat(g.lives)+'♡'.repeat(3-g.lives);drawDash();gameRAF=requestAnimationFrame(dashLoop);
-}
-function drawDash(){
- const g=gameState,p=g.player,c=ctx;c.clearRect(0,0,W,H);c.fillStyle='#dce4e1';c.fillRect(0,0,W,H);c.fillStyle='#c8d4d0';for(let i=0;i<7;i++){let x=(i*125-(g.distance*.22)%125);c.fillRect(x,70+(i%3)*19,65,2)}
- c.fillStyle='#87918e';c.fillRect(0,258,W,2);c.strokeStyle='#aab5b1';c.setLineDash([12,10]);c.beginPath();c.moveTo(0,279);c.lineTo(W,279);c.stroke();c.setLineDash([]);
- g.coins.forEach(v=>{c.fillStyle='#ffd60a';c.strokeStyle='#111315';c.lineWidth=2;c.beginPath();c.arc(v.x,v.y,v.r,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#111315';c.font='10px Arial';c.fillText('★',v.x-5,v.y+4)});
- g.obstacles.forEach(o=>{c.fillStyle=o.type==='crate'?'#0878dc':'#111315';c.strokeStyle='#111315';c.lineWidth=2;if(o.type==='crate'){c.fillRect(o.x,o.y,o.w,o.h);c.strokeRect(o.x,o.y,o.w,o.h);c.strokeStyle='#fff';c.beginPath();c.moveTo(o.x+5,o.y+6);c.lineTo(o.x+o.w-5,o.y+o.h-6);c.moveTo(o.x+o.w-5,o.y+6);c.lineTo(o.x+5,o.y+o.h-6);c.stroke()}else{c.beginPath();c.ellipse(o.x+o.w/2,o.y+o.h/2,o.w/2,o.h/2,0,0,Math.PI*2);c.fill();c.fillStyle='#ffd60a';c.fillRect(o.x+9,o.y+8,5,5);c.fillRect(o.x+25,o.y+8,5,5)}});
- if(g.invuln<=0||Math.floor(performance.now()/90)%2===0)drawMomo(c,p.x,p.y+(p.sliding?9:0),p.sliding?.7:.75);
- c.fillStyle='#111315';c.font='11px DM Mono,monospace';c.fillText('DIST '+Math.floor(g.distance/10)+'m',15,20);c.fillText('SPEED '+Math.floor(g.speed),540,20);
-}
-function makeMaze(){const cols=15,rows=9,cells=Array.from({length:rows},()=>Array.from({length:cols},()=>({walls:[1,1,1,1],seen:false})));const dirs=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]],stack=[[0,0]];cells[0][0].seen=true;while(stack.length){const [x,y]=stack[stack.length-1],opts=dirs.filter(([dx,dy])=>cells[y+dy]?.[x+dx]&&!cells[y+dy][x+dx].seen);if(!opts.length){stack.pop();continue}const [dx,dy,wall,opp]=opts[Math.floor(Math.random()*opts.length)],nx=x+dx,ny=y+dy;cells[y][x].walls[wall]=0;cells[ny][nx].walls[opp]=0;cells[ny][nx].seen=true;stack.push([nx,ny])}return cells}
-function startMaze(){
- stopArcade();activeGame='maze';const cells=makeMaze(),cols=15,rows=9;const spots=[];for(let y=1;y<rows-1;y++)for(let x=1;x<cols-1;x++)if(x+y>5)spots.push([x,y]);spots.sort(()=>Math.random()-.5);
- gameState={cells,cols,rows,player:{x:0,y:0},ghost:{x:14,y:8},crystals:spots.slice(0,3),lives:3,moves:0,ghostClock:0,invuln:0,won:false};
- gameRunning=true;arcadeStart.textContent='Restart ↻';arcadeStatus.textContent='Collect 3 crystals, then find the exit.';arcadeScore.textContent='CRYSTALS 0/3 · ♥♥♥';
- arcadeControls.innerHTML='<div class="dpad"><button class="up" data-dir="0,-1">↑</button><button class="left" data-dir="-1,0">←</button><button data-dir="0,1">↓</button><button data-dir="1,0">→</button></div><span class="control-hint">WASD / arrow keys<br>Collect all 3 crystals.</span><button class="arcade-action" id="arcade-start">Restart ↻</button>';arcadeStart=document.getElementById('arcade-start');arcadeStart.addEventListener('click',startMaze);
- arcadeControls.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{const [dx,dy]=b.dataset.dir.split(',').map(Number);moveMaze(dx,dy)}));drawMaze();lastFrame=performance.now();gameRAF=requestAnimationFrame(mazeLoop);
-}
-function moveMaze(dx,dy){if(!gameRunning||activeGame!=='maze')return;const g=gameState,p=g.player,dir=dx===1?1:dx===-1?3:dy===1?2:0;if(p.x<0)return;if(g.cells[p.y][p.x].walls[dir])return;p.x+=dx;p.y+=dy;g.moves++;const ci=g.crystals.findIndex(v=>v[0]===p.x&&v[1]===p.y);if(ci>=0){g.crystals.splice(ci,1);momoTalk('A crystal! Keep going.');}
- if(p.x===14&&p.y===8&&g.crystals.length===0){drawMaze();finishGame('You escaped the maze in '+g.moves+' moves. Momo is impressed!');return}
- if(p.x===g.ghost.x&&p.y===g.ghost.y){hitMazeGhost()}
- arcadeScore.textContent='CRYSTALS '+(3-g.crystals.length)+'/3 · '+'♥'.repeat(g.lives)+'♡'.repeat(3-g.lives);arcadeStatus.textContent=g.crystals.length?'Find '+g.crystals.length+' more crystal(s).':'Exit unlocked! Reach the green door.';drawMaze();
-}
-function hitMazeGhost(){const g=gameState;g.lives--;g.player={x:0,y:0};if(g.lives<=0){drawMaze();finishGame('The shadow caught Momo. Try a different route!');return}momoTalk('Watch out! The shadow got you.');}
-function mazeLoop(t){if(!gameRunning||activeGame!=='maze')return;const g=gameState;if(t-lastFrame>720){lastFrame=t;const p=g.player,ghost=g.ghost,options=[[0,-1],[1,0],[0,1],[-1,0]].filter(([dx,dy])=>{const dir=dx===1?1:dx===-1?3:dy===1?2:0;return g.cells[ghost.y][ghost.x].walls[dir]===0});if(options.length){options.sort((a,b)=>Math.abs(ghost.x+a[0]-p.x)+Math.abs(ghost.y+a[1]-p.y)-Math.abs(ghost.x+b[0]-p.x)-Math.abs(ghost.y+b[1]-p.y));const pick=Math.random()<.72?options[0]:options[Math.floor(Math.random()*options.length)];ghost.x+=pick[0];ghost.y+=pick[1]}if(ghost.x===p.x&&ghost.y===p.y)hitMazeGhost();drawMaze()}gameRAF=requestAnimationFrame(mazeLoop)}
-function drawMaze(){const g=gameState,c=ctx;c.clearRect(0,0,W,H);c.fillStyle='#e4ebe7';c.fillRect(0,0,W,H);const size=29,ox=102,oy=19;for(let y=0;y<g.rows;y++)for(let x=0;x<g.cols;x++){const cell=g.cells[y][x],xx=ox+x*size,yy=oy+y*size;c.strokeStyle='#65736e';c.lineWidth=2;c.beginPath();if(cell.walls[0]){c.moveTo(xx,yy);c.lineTo(xx+size,yy)}if(cell.walls[1]){c.moveTo(xx+size,yy);c.lineTo(xx+size,yy+size)}if(cell.walls[2]){c.moveTo(xx+size,yy+size);c.lineTo(xx,yy+size)}if(cell.walls[3]){c.moveTo(xx,yy+size);c.lineTo(xx,yy)}c.stroke()}c.fillStyle=g.crystals.length?'#9aa49f':'#3b9b67';c.fillRect(ox+14*size+7,oy+8*size+7,15,15);c.fillStyle='#fff';c.font='12px Arial';c.fillText('↗',ox+14*size+9,oy+8*size+19);g.crystals.forEach(([x,y])=>{c.fillStyle='#ffd60a';c.strokeStyle='#111315';c.beginPath();c.moveTo(ox+x*size+14,oy+y*size+5);c.lineTo(ox+x*size+24,oy+y*size+15);c.lineTo(ox+x*size+14,oy+y*size+25);c.lineTo(ox+x*size+4,oy+y*size+15);c.closePath();c.fill();c.stroke()});drawMomo(c,ox+g.player.x*size+4,oy+g.player.y*size+2,.34);c.fillStyle='#30343a';c.beginPath();c.arc(ox+g.ghost.x*size+14,oy+g.ghost.y*size+15,10,Math.PI,0);c.lineTo(ox+g.ghost.x*size+24,oy+g.ghost.y*size+25);c.lineTo(ox+g.ghost.x*size+18,oy+g.ghost.y*size+20);c.lineTo(ox+g.ghost.x*size+13,oy+g.ghost.y*size+25);c.lineTo(ox+g.ghost.x*size+7,oy+g.ghost.y*size+20);c.lineTo(ox+g.ghost.x*size+4,oy+g.ghost.y*size+25);c.closePath();c.fill();c.fillStyle='#fff';c.fillRect(ox+g.ghost.x*size+8,oy+g.ghost.y*size+12,3,4);c.fillRect(ox+g.ghost.x*size+17,oy+g.ghost.y*size+12,3,4);c.fillStyle='#111315';c.font='12px DM Mono,monospace';c.fillText('START',12,35);c.fillText('EXIT',565,285)}
-function startMemoryGame(){
- stopArcade();activeGame='memory';memoryDeck=['🍋','🚀','🎧','🌙','🍄','🧩','⚡','🪐','🍋','🚀','🎧','🌙','🍄','🧩','⚡','🪐'];for(let i=memoryDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[memoryDeck[i],memoryDeck[j]]=[memoryDeck[j],memoryDeck[i]]}
- memoryOpen=[];memoryLock=false;memoryMoves=0;memoryMatches=0;gameRunning=true;renderMemory();arcadeStart.textContent='Restart ↻';arcadeStatus.textContent='Find all 8 pairs. Every mismatch costs a move.';arcadeScore.textContent='PAIRS 0/8 · MOVES 0';
-}
-function renderMemory(){arcadeStage.innerHTML='<div class="memory-grid">'+memoryDeck.map((v,i)=>'<button class="memory-card" data-i="'+i+'" aria-label="Hidden card">?</button>').join('')+'</div>';arcadeStage.querySelectorAll('.memory-card').forEach(card=>card.addEventListener('click',()=>{if(!gameRunning||memoryLock||card.classList.contains('flipped')||card.classList.contains('matched'))return;const i=Number(card.dataset.i);card.textContent=memoryDeck[i];card.classList.add('flipped');memoryOpen.push(card);if(memoryOpen.length===2){memoryMoves++;const [a,b]=memoryOpen;if(memoryDeck[Number(a.dataset.i)]===memoryDeck[Number(b.dataset.i)]){a.classList.add('matched');b.classList.add('matched');memoryMatches++;memoryOpen=[];arcadeScore.textContent='PAIRS '+memoryMatches+'/8 · MOVES '+memoryMoves;if(memoryMatches===8){gameRunning=false;const rank=memoryMoves<=10?'S':memoryMoves<=13?'A':memoryMoves<=17?'B':'C';arcadeStatus.textContent='Rank '+rank+' — solved in '+memoryMoves+' moves!';momoTalk('You got rank '+rank+'! My memory is in danger.')}}else{memoryLock=true;setTimeout(()=>{a.textContent='?';b.textContent='?';a.classList.remove('flipped');b.classList.remove('flipped');memoryOpen=[];memoryLock=false},760);arcadeScore.textContent='PAIRS '+memoryMatches+'/8 · MOVES '+memoryMoves}}}))}
-function keyGame(e){if(!arcade.classList.contains('open'))return;if(activeGame==='dash'){if(['ArrowUp',' ','w','W'].includes(e.key)){e.preventDefault();dashInput('jump')}if(['ArrowDown','s','S'].includes(e.key)){e.preventDefault();dashInput('slide')}}else if(activeGame==='maze'){const map={ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowRight:[1,0],d:[1,0],D:[1,0]};if(map[e.key]){e.preventDefault();moveMaze(...map[e.key])}}}
-window.addEventListener('keydown',keyGame);
-function setupIntroControls(){arcadeStart=document.getElementById('arcade-start');arcadeStart.addEventListener('click',startSelectedGame)}
-function showGameIntro(){stopArcade();arcadeStage.innerHTML='<canvas id="momo-game-canvas" width="640" height="300"></canvas>';gameCanvas=document.getElementById('momo-game-canvas');ctx=gameCanvas.getContext('2d');arcadeControls.innerHTML='<span class="control-hint"></span><button class="arcade-action" id="arcade-start">Start ↗</button>';setupIntroControls();const intros={dash:'RUN, JUMP & SLIDE. Collect stars, dodge hazards and survive as the pace rises.',maze:'ESCAPE THE MAZE. Collect 3 crystals, avoid the roaming shadow, then reach the exit.',memory:'MEMORY CHALLENGE. Match 8 pairs in a 4×4 board. Fewer moves earn a better rank.'};arcadeStatus.textContent=intros[activeGame];arcadeScore.textContent=activeGame==='dash'?'BEST '+(Number(sessionStorage.getItem('momoDashBest'))||0):activeGame==='maze'?'3 CRYSTALS · 3 LIVES':'8 PAIRS · 0 MOVES';arcadeControls.querySelector('.control-hint').textContent=activeGame==='dash'?'SPACE / ↑ / TAP jump · ↓ slide':activeGame==='maze'?'ARROW KEYS / WASD · D-PAD':'Remember the cards. Momo is watching.';drawAttractScreen()}
-document.getElementById('arcade-start').addEventListener('click',startSelectedGame);
-showGameIntro();
-
-/* Momo: a tiny roaming guide. Speech is only played after a visitor taps. */
-const momo=document.getElementById('momo-mascot'),momoTap=document.getElementById('momo-tap'),momoLine=document.getElementById('momo-line');
-const momoMessages=[
-  "Hey! I'm Momo. Welcome to Omar's corner of the internet.",
-  "Psst... there's some cool work in the projects section.",
-  "Ideas are nice. Shipping them is cooler.",
-  "Curious about a project? Explore the carousel!",
-  "Have something to build? Omar would love to hear about it.",
-  "Tiny mascot. Big enthusiasm. That's me."
-];
-let momoMessageIndex=0,momoX=Math.max(12,innerWidth-92),momoDirection=-1,momoLast=0,momoHide;
-const momoReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function momoTalk(message,voice=false){
-  momoLine.textContent=message;momo.classList.add('talking');clearTimeout(momoHide);
-  momoHide=setTimeout(()=>momo.classList.remove('talking'),4200);
-  if(voice && 'speechSynthesis' in window){
-    window.speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(message);
-    const voices=window.speechSynthesis.getVoices();
-    const preferred=voices.find(v=>/aria|jenny|samantha|ava|google us english|natural|neural/i.test(v.name) && /^en(-|_)/i.test(v.lang))
-      || voices.find(v=>/^en-US/i.test(v.lang) && !/compact|espeak/i.test(v.name))
-      || voices.find(v=>/^en/i.test(v.lang));
-    if(preferred)utterance.voice=preferred;
-    utterance.lang=preferred?.lang||'en-US';
-    utterance.rate=.94;utterance.pitch=1.04;utterance.volume=1;
-    window.speechSynthesis.speak(utterance);
-  }
-}
-momoTap.addEventListener('click',()=>{
-  const message=momoMessages[momoMessageIndex++%momoMessages.length];
-  momoTalk(message,true);
-});
-if(!momoReduced){
-  function moveMomo(now){
-    if(momoLast){const dt=Math.min((now-momoLast)/1000,.05);momoX+=momoDirection*24*dt;
-      const max=Math.max(12,innerWidth-88);if(momoX<12){momoX=12;momoDirection=1}if(momoX>max){momoX=max;momoDirection=-1}
-      momo.style.left=momoX+'px';
-    }
-    momoLast=now;requestAnimationFrame(moveMomo);
-  }
-  requestAnimationFrame(moveMomo);
-  setInterval(()=>{if(!document.hidden && !momo.classList.contains('talking'))momoTalk(momoMessages[momoMessageIndex++%momoMessages.length])},11500);
-}
-addEventListener('resize',()=>{momoX=Math.min(momoX,Math.max(12,innerWidth-88));momo.style.left=momoX+'px'});
 
 </script>
 <script>
