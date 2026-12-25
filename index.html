@@ -327,6 +327,48 @@ body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.
 #momo-mascot .momo-mouth{border-bottom-color:#000!important}
 #momo-mascot .momo-foot{background:#000!important}
 
+
+/* Compact mobile navigation */
+.mobile-menu-toggle{display:none}
+@media(max-width:560px){
+  header{height:64px;gap:12px}
+  .brand{font-size:20px;flex:none}
+  .mobile-menu-toggle{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    gap:5px;width:40px;height:40px;margin-left:auto;padding:0;
+    border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);
+    cursor:pointer;flex:none
+  }
+  .mobile-menu-toggle span{display:block;width:15px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+  .mobile-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  header nav#mobile-navigation{
+    display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:30;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:0;
+    padding:9px;background:var(--paper);border:1px solid var(--line);
+    box-shadow:0 12px 28px #0002
+  }
+  header nav#mobile-navigation.is-open{display:grid}
+  header nav#mobile-navigation a{
+    display:flex;align-items:center;min-height:46px;padding:0 12px;
+    font:10px var(--mono);font-size:10px;color:var(--ink);
+    border-bottom:1px solid var(--line)
+  }
+  header nav#mobile-navigation a:last-child{grid-column:1/-1}
+  header nav#mobile-navigation a:after{display:none}
+  header nav#mobile-navigation a:active{color:var(--blue)}
+  .nav-right{gap:6px;flex:none}
+  .nav-contact{display:none}
+  .theme-toggle{width:38px;min-height:38px;padding:0;gap:0}
+  .theme-toggle .theme-label{display:none}
+  .theme-icon{font-size:17px}
+}
+@media(max-width:360px){
+  header{gap:8px}
+  .mobile-menu-toggle{width:36px;height:36px}
+  .theme-toggle{width:36px;min-height:36px}
+}
+
 </style>
 <script>try{const savedTheme=localStorage.getItem("omar-portfolio-theme");const initialTheme=savedTheme|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=initialTheme;}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
@@ -350,7 +392,8 @@ body,.hero-note,.slide-info,.carousel-viewport,.startup-panel,.interest-ticker,.
 <div class="wrap">
 <header>
   <a class="brand" href="#top">OM<b>.</b></a>
-  <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#stack">Stack</a><a href="#building">Building</a><a href="#contact">Contact</a></nav>
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span></button>
+  <nav id="mobile-navigation" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#stack">Stack</a><a href="#building">Building</a><a href="#contact">Contact</a></nav>
   <div class="nav-right"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button><a class="nav-contact" href="https://wa.me/201092664583" target="_blank" rel="noopener">WhatsApp ↗</a></div>
 </header>
 <main id="top">
@@ -639,6 +682,32 @@ addEventListener('resize',()=>{momoX=Math.min(momoX,Math.max(12,innerWidth-88));
  }
  applyTheme(root.dataset.theme||'light',false);
  toggle.addEventListener('click',()=>applyTheme(root.dataset.theme==='dark'?'light':'dark'));
+})();
+
+</script>
+<script>
+
+/* Accessible compact navigation on small screens. */
+(()=>{
+ const header=document.querySelector('header');
+ const menu=document.getElementById('mobile-menu-toggle');
+ const nav=document.getElementById('mobile-navigation');
+ if(!header||!menu||!nav)return;
+ const close=()=>{
+  nav.classList.remove('is-open');
+  menu.setAttribute('aria-expanded','false');
+  menu.setAttribute('aria-label','Open navigation menu');
+ };
+ menu.addEventListener('click',()=>{
+  const opening=menu.getAttribute('aria-expanded')!=='true';
+  nav.classList.toggle('is-open',opening);
+  menu.setAttribute('aria-expanded',String(opening));
+  menu.setAttribute('aria-label',opening?'Close navigation menu':'Open navigation menu');
+ });
+ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'){close();menu.focus()}});
+ document.addEventListener('click',event=>{if(!header.contains(event.target))close()});
+ window.addEventListener('resize',()=>{if(window.innerWidth>560)close()});
 })();
 
 </script>
